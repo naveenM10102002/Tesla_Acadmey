@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tesla Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;--navy2:#112240;--gold:#f5a623;--gold2:#ffc85c;
+  --cream:#fdf9f3;--text:#1a1a2e;--muted:#6b7a99;--white:#fff;
+  --green:#25D366;--radius:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid rgba(245,166,35,0.15)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--white);letter-spacing:-.5px;cursor:pointer}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:14px;font-weight:500;transition:.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--navy);padding:9px 22px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;transition:.2s}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:299;background:rgba(10,22,40,.98);flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--white);text-decoration:none;font-size:24px;font-family:'Playfair Display',serif}
+.mobile-menu a:hover{color:var(--gold)}
+.close-menu{position:absolute;top:22px;right:22px;background:none;border:none;color:var(--white);font-size:28px;cursor:pointer}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;background:var(--navy);position:relative;display:flex;align-items:center;overflow:hidden;padding:0 5%}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(245,166,35,.08),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(37,211,102,.05),transparent 50%)}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.hero-content{position:relative;z-index:2;max-width:620px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.3);border-radius:40px;padding:6px 16px;font-size:13px;color:var(--gold);margin-bottom:28px;font-weight:500}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,72px);color:var(--white);line-height:1.1;margin-bottom:20px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:36px;max-width:500px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--navy);padding:14px 30px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.25);color:var(--white);padding:14px 28px;border-radius:10px;font-weight:500;font-size:15px;text-decoration:none;transition:.2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:40px;border-top:1px solid rgba(255,255,255,.08)}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold);font-weight:700}
+.stat-label{font-size:13px;color:rgba(255,255,255,.5);margin-top:2px}
+.hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:420px;height:420px;opacity:.1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp .6s ease both}
+.hero-badge{animation-delay:.1s}.hero h1{animation-delay:.2s}.hero p{animation-delay:.3s}.hero-btns{animation-delay:.4s}.hero-stats{animation-delay:.5s}
+
+/* ─── COMMONS ─── */
+section{padding:90px 5%}
+.section-tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);color:var(--navy);line-height:1.2;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:560px}
+
+/* ─── SUBJECTS LANDING ─── */
+#page-main{display:block}
+#page-subject{display:none}
+
+.subjects{background:var(--navy);position:relative;overflow:hidden}
+.subjects::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.03) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.subjects-header{text-align:center;margin-bottom:56px;position:relative;z-index:1}
+.subjects-header .section-title{color:var(--white)}
+.subjects-header .section-sub{margin:0 auto;color:rgba(255,255,255,.55)}
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;position:relative;z-index:1}
+.subject-card{border-radius:18px;border:1px solid rgba(255,255,255,.07);transition:.35s cubic-bezier(.34,1.56,.64,1);cursor:pointer;position:relative;overflow:hidden;background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.subject-card:hover{transform:translateY(-10px) scale(1.02);border-color:rgba(255,255,255,.2);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.sc-top{padding:32px 24px 20px;position:relative}
+.sc-glow{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;filter:blur(40px);opacity:.35;transition:.35s;pointer-events:none}
+.subject-card:hover .sc-glow{opacity:.65;transform:scale(1.3)}
+.sc-emoji{font-size:44px;margin-bottom:16px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));transition:.3s}
+.subject-card:hover .sc-emoji{transform:scale(1.15) rotate(-5deg)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sc-emoji{animation:float 3s ease-in-out infinite}
+.subject-card:nth-child(2) .sc-emoji{animation-delay:.4s}
+.subject-card:nth-child(3) .sc-emoji{animation-delay:.8s}
+.subject-card:nth-child(4) .sc-emoji{animation-delay:1.2s}
+.subject-card:nth-child(5) .sc-emoji{animation-delay:1.6s}
+.subject-card:nth-child(6) .sc-emoji{animation-delay:2s}
+.sc-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);margin-bottom:8px}
+.sc-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6}
+.sc-bottom{padding:14px 24px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between}
+.sc-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+.sc-arrow{color:rgba(255,255,255,.4);font-size:18px;transition:.3s}
+.subject-card:hover .sc-arrow{color:var(--white);transform:translateX(5px)}
+.sc-bar{position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);transition:.35s;transform-origin:left}
+.subject-card:hover .sc-bar{transform:scaleX(1)}
+.sc-count{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,.6);font-weight:600}
+@keyframes cardIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.subject-card{animation:cardIn .6s ease both}
+
+/* ─── SUBJECT DETAIL PAGE ─── */
+#page-subject{flex-direction:column}
+.sd-hero{min-height:300px;display:flex;align-items:flex-end;padding:100px 5% 48px;position:relative;overflow:hidden}
+.sd-bg{position:absolute;inset:0}
+.sd-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px}
+.sd-glow{position:absolute;right:-60px;top:-60px;width:460px;height:460px;border-radius:50%;filter:blur(80px);opacity:.22;pointer-events:none}
+.sd-content{position:relative;z-index:2;width:100%}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 18px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;margin-bottom:24px;transition:.2s;font-family:'Plus Jakarta Sans',sans-serif}
+.back-btn:hover{background:rgba(255,255,255,.22)}
+.sd-emoji{font-size:60px;display:block;margin-bottom:14px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.sd-hero h2{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,52px);color:#fff;line-height:1.1;margin-bottom:10px}
+.sd-hero p{font-size:16px;color:rgba(255,255,255,.7);max-width:540px;line-height:1.7}
+.sd-meta{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 14px;font-size:13px;color:rgba(255,255,255,.85)}
+
+.sd-body{padding:56px 5%;background:var(--cream)}
+.sd-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:14px}
+.sd-top-bar h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy)}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ftab{padding:7px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #dde0ea;background:transparent;color:var(--muted);transition:.2s;font-family:'Plus Jakarta Sans',sans-serif}
+.ftab.active,.ftab:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.classes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.class-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1.5px solid #eaecf2;transition:.3s;cursor:pointer;position:relative}
+.class-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(10,22,40,.1);border-color:transparent}
+.cc-top{padding:22px 22px 14px}
+.cc-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.cc-icon{font-size:38px;margin-bottom:10px;display:block}
+.cc-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:6px}
+.cc-preview{font-size:13px;color:var(--muted);line-height:1.55}
+.cc-foot{padding:12px 22px;border-top:1px solid #f0f2f8;display:flex;align-items:center;justify-content:space-between}
+.cc-count{font-size:12px;color:var(--muted)}
+.cc-count strong{color:var(--navy)}
+.cc-cta{font-size:13px;font-weight:600;color:var(--gold);transition:.2s}
+.class-card:hover .cc-cta{letter-spacing:.02em}
+.cc-stripe{position:absolute;bottom:0;left:0;right:0;height:3px}
+@keyframes classIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.class-card{animation:classIn .45s ease both}
+
+/* ─── TOPIC MODAL ─── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:400;background:rgba(10,22,40,.65);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:24px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;position:relative;animation:modalIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-head{padding:32px 32px 22px;position:relative;overflow:hidden;border-radius:24px 24px 0 0}
+.modal-close{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.modal-close:hover{background:rgba(255,255,255,.35)}
+.modal-icon{font-size:46px;margin-bottom:10px;display:block}
+.modal-head h3{font-family:'Playfair Display',serif;font-size:24px;color:#fff;margin-bottom:4px}
+.modal-head p{font-size:13px;color:rgba(255,255,255,.75)}
+.modal-body{padding:26px 32px 32px}
+.topics-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.topics-list{display:flex;flex-direction:column;gap:9px}
+.topic-row{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:12px;background:var(--cream);border:1px solid #eaecf2;transition:.2s}
+.topic-row:hover{border-color:var(--gold);background:#fffbf2}
+.topic-num{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.topic-name{font-size:14px;font-weight:500;color:var(--navy);flex:1}
+.topic-sym{font-size:17px;flex-shrink:0}
+.modal-book{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;padding:14px;background:var(--navy);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s}
+.modal-book:hover{background:#1a3458;transform:translateY(-1px)}
+.modal-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px;background:var(--green);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s}
+.modal-wa:hover{background:#1ebe5d}
+
+/* ─── ABOUT ─── */
+.about{background:var(--navy);position:relative;overflow:hidden}
+.about::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(245,166,35,.06),transparent 70%);pointer-events:none}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:40px;text-align:center}
+.tutor-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:36px;color:var(--navy);font-weight:900;margin:0 auto 20px}
+.tutor-name{font-family:'Playfair Display',serif;font-size:26px;color:var(--white);margin-bottom:6px}
+.tutor-role{font-size:14px;color:var(--gold);margin-bottom:20px}
+.tutor-bio{font-size:15px;color:rgba(255,255,255,.6);line-height:1.7}
+.about-feats{margin-top:32px;display:flex;flex-direction:column;gap:16px}
+.feat{display:flex;align-items:flex-start;gap:14px}
+.feat-icon{width:40px;height:40px;border-radius:10px;background:rgba(245,166,35,.12);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.feat-title{font-size:15px;font-weight:600;color:var(--white);margin-bottom:3px}
+.feat-desc{font-size:13px;color:rgba(255,255,255,.5)}
+.about .section-title{color:var(--white)}
+.about .section-sub{color:rgba(255,255,255,.55)}
+
+/* ─── BOOKING ─── */
+.booking{background:var(--cream)}
+.booking-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+.booking-info h3{font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:16px}
+.booking-info p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:28px}
+.steps{display:flex;flex-direction:column;gap:20px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:'Playfair Display',serif;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-text strong{display:block;font-size:15px;color:var(--navy);margin-bottom:3px}
+.step-text span{font-size:13px;color:var(--muted)}
+.wa-note{margin-top:28px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.wa-note p{font-size:13px;color:#1a5c33;line-height:1.5}
+.form-card{background:#fff;border-radius:20px;padding:40px;box-shadow:0 4px 40px rgba(10,22,40,.06)}
+.form-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:6px}
+.form-sub{font-size:14px;color:var(--muted);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px 16px;border:1.5px solid #e8eaf0;border-radius:10px;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--cream);transition:.2s;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,.1);background:#fff}
+.field select{cursor:pointer}
+.field textarea{resize:vertical;min-height:88px;line-height:1.6}
+.phone-wrap{position:relative}
+.phone-flag{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.ph-input{padding-left:46px!important}
+.btn-submit{width:100%;padding:15px;background:var(--navy);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-submit:hover{background:#1a3458;transform:translateY(-2px)}
+.btn-wa-submit{width:100%;padding:13px;background:var(--green);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+.btn-wa-submit:hover{background:#1ebe5d}
+.success-box{display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:28px;text-align:center;margin-top:20px}
+.success-box.show{display:block}
+.success-box h4{font-family:'Playfair Display',serif;font-size:20px;color:#166534;margin-bottom:8px}
+.success-box p{font-size:14px;color:#166534;opacity:.85;line-height:1.6}
+.btn-success-wa{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--green);color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* ─── CONTACT STRIP ─── */
+.contact-strip{background:var(--navy);padding:56px 5%;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.contact-strip h3{font-family:'Playfair Display',serif;font-size:28px;color:#fff}
+.contact-strip p{font-size:15px;color:rgba(255,255,255,.5);margin-top:4px}
+.c-actions{display:flex;gap:12px;flex-wrap:wrap}
+.c-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;transition:.2s}
+.c-wa{background:var(--green);color:#fff}.c-wa:hover{background:#1ebe5d}
+.c-call{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}.c-call:hover{background:rgba(255,255,255,.14)}
+
+/* ─── FOOTER ─── */
+footer{background:#060f1e;padding:28px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;color:#fff}
+.footer-logo span{color:var(--gold)}
+footer p{font-size:13px;color:rgba(255,255,255,.3)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-visual{display:none}
+  .about-grid,.booking-wrap,.form-row{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  section{padding:64px 4%}
+  .sd-body{padding:40px 4%}
+  .modal-head,.modal-body{padding-left:20px;padding-right:20px}
+  .sd-hero{padding:90px 4% 40px}
+}
+
+/* WA SVG inline helper */
+.wa-svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showMain()">Tesla <span>Academy</span></div>
+  <ul class="nav-links">
+    <li><a href="#home" onclick="showMain()">Home</a></li>
+    <li><a href="#subjects" onclick="showMain()">Subjects</a></li>
+    <li><a href="#about" onclick="showMain()">About</a></li>
+    <li><a href="#booking" onclick="showMain()">Book Session</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta" onclick="showMain()">Book Now</a>
+  <button class="hamburger" onclick="document.getElementById('mMenu').classList.add('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mMenu">
+  <button class="close-menu" onclick="document.getElementById('mMenu').classList.remove('open')">✕</button>
+  <a href="#home" onclick="showMain();document.getElementById('mMenu').classList.remove('open')">Home</a>
+  <a href="#subjects" onclick="showMain();document.getElementById('mMenu').classList.remove('open')">Subjects</a>
+  <a href="#about" onclick="showMain();document.getElementById('mMenu').classList.remove('open')">About</a>
+  <a href="#booking" onclick="showMain();document.getElementById('mMenu').classList.remove('open')">Book Session</a>
+</div>
+
+<!-- ══════════════ MAIN PAGE ══════════════ -->
+<div id="page-main">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎓 Trusted Tuition in Tamil Nadu</div>
+    <h1>Learn Smarter,<br/>Grow <em>Faster</em></h1>
+    <p>Expert one-on-one and group tuition for all school subjects. Book a session instantly and get confirmed via WhatsApp — no waiting, no confusion.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">📚 Book a Free Trial</a>
+      <a href="#subjects" class="btn-outline">View Subjects</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">500+</div><div class="stat-label">Students Taught</div></div>
+      <div><div class="stat-num">All</div><div class="stat-label">School Subjects</div></div>
+      <div><div class="stat-num">24h</div><div class="stat-label">WhatsApp Support</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="180" stroke="white" stroke-width="1"/>
+      <circle cx="200" cy="200" r="130" stroke="white" stroke-width="1"/>
+      <circle cx="200" cy="200" r="80" stroke="white" stroke-width="1"/>
+      <line x1="200" y1="20" x2="200" y2="380" stroke="white" stroke-width="1"/>
+      <line x1="20" y1="200" x2="380" y2="200" stroke="white" stroke-width="1"/>
+      <circle cx="200" cy="200" r="12" fill="white" opacity=".6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section class="subjects" id="subjects">
+  <div class="subjects-header">
+    <p class="section-tag">What We Teach</p>
+    <h2 class="section-title">All School Subjects Covered</h2>
+    <p class="section-sub">Click any subject to explore all classes, syllabus topics and symbols — then book your session instantly.</p>
+  </div>
+  <div class="subjects-grid" id="subjectsGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-tag">About Us</p>
+      <h2 class="section-title">Meet Your Tutor — Vignesh</h2>
+      <p class="section-sub">Dedicated to making every student succeed with patience, clarity and a personalised approach to learning.</p>
+      <div class="about-feats">
+        <div class="feat"><div class="feat-icon">🎯</div><div><div class="feat-title">Personalised Learning Plans</div><div class="feat-desc">Each student gets a custom study plan based on their strengths and exam targets.</div></div></div>
+        <div class="feat"><div class="feat-icon">📱</div><div><div class="feat-title">WhatsApp Class Notifications</div><div class="feat-desc">Instant confirmation and class reminders sent directly to your WhatsApp.</div></div></div>
+        <div class="feat"><div class="feat-icon">🏆</div><div><div class="feat-title">Proven Results</div><div class="feat-desc">Consistent track record of students scoring above 90% in board exams.</div></div></div>
+        <div class="feat"><div class="feat-icon">🏠</div><div><div class="feat-title">Flexible Online &amp; Offline</div><div class="feat-desc">Choose in-person sessions or online classes — whatever suits you best.</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="about-card">
+        <div class="tutor-avatar">V</div>
+        <div class="tutor-name">Vignesh</div>
+        <div class="tutor-role">Founder &amp; Head Tutor — Testla Tuition Center</div>
+        <p class="tutor-bio">With years of teaching experience across all school subjects, Vignesh brings clarity, enthusiasm and dedication to every session. His WhatsApp-first approach ensures parents and students always stay informed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-wrap">
+    <div class="booking-info">
+      <p class="section-tag">Book a Session</p>
+      <h3>Start Your Learning Journey Today</h3>
+      <p>Fill in the form and we'll confirm your session and send the class time directly to your WhatsApp.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Fill the Booking Form</strong><span>Enter your name, subject, grade and preferred time slot.</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Tutor Reviews &amp; Confirms</strong><span>Vignesh reviews your request and confirms availability.</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>WhatsApp Notification Sent</strong><span>You receive class time, venue/link and details on WhatsApp instantly.</span></div></div>
+      </div>
+      <div class="wa-note">
+        <svg class="wa-svg" style="color:#25D366;width:28px;height:28px" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.9 2.1C6.47 2.1 2.1 6.49 2.1 11.9c0 1.73.46 3.37 1.28 4.8L2 22l5.43-1.36c1.38.75 2.96 1.18 4.64 1.18h.01c5.43 0 9.82-4.4 9.82-9.82C21.9 6.49 17.51 2.1 11.9 2.1z"/></svg>
+        <p>After booking, you can send your details directly via WhatsApp to Vignesh for instant confirmation.</p>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Book Your Session</div>
+      <div class="form-sub">Free trial available for new students!</div>
+      <div id="bookingForm">
+        <div class="form-row">
+          <div class="field"><label>Student Name *</label><input type="text" id="sName" placeholder="Full name"/></div>
+          <div class="field"><label>Class / Grade *</label>
+            <select id="sGrade"><option value="">Select grade</option>
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option>
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option>
+              <option>Class 10</option><option>Class 11</option><option>Class 12</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Subject *</label>
+            <select id="sSubject"><option value="">Select subject</option>
+              <option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option>
+              <option>English</option><option>Tamil</option><option>Social Science</option><option>Computer Science</option><option>All Subjects</option>
+            </select>
+          </div>
+          <div class="field"><label>Session Type *</label>
+            <select id="sType"><option value="">Select type</option>
+              <option>One-on-One (Online)</option><option>One-on-One (Offline)</option>
+              <option>Group Class (Online)</option><option>Group Class (Offline)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Parent / Guardian WhatsApp Number *</label>
+          <div class="phone-wrap">
+            <span class="phone-flag">🇮🇳</span>
+            <input type="tel" id="sPhone" class="ph-input" placeholder="98765 43210"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Preferred Date *</label><input type="date" id="sDate"/></div>
+          <div class="field"><label>Preferred Time *</label>
+            <select id="sTime"><option value="">Select slot</option>
+              <option>6:00 AM – 7:00 AM</option><option>7:00 AM – 8:00 AM</option>
+              <option>4:00 PM – 5:00 PM</option><option>5:00 PM – 6:00 PM</option>
+              <option>6:00 PM – 7:00 PM</option><option>7:00 PM – 8:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Your Query / Message</label>
+          <textarea id="sQuery" placeholder="Any specific topics, doubts, or questions for Vignesh..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitBooking()">📚 Confirm Booking</button>
+        <button class="btn-wa-submit" onclick="sendWhatsApp()">
+          <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.9 2.1C6.47 2.1 2.1 6.49 2.1 11.9c0 1.73.46 3.37 1.28 4.8L2 22l5.43-1.36c1.38.75 2.96 1.18 4.64 1.18h.01c5.43 0 9.82-4.4 9.82-9.82C21.9 6.49 17.51 2.1 11.9 2.1z"/></svg>
+          Send Booking via WhatsApp
+        </button>
+      </div>
+      <div class="success-box" id="successBox">
+        <div style="font-size:40px;margin-bottom:12px">🎉</div>
+        <h4>Booking Submitted!</h4>
+        <p>Your session request has been recorded. Vignesh will review and send a WhatsApp confirmation with the class time shortly.</p>
+        <button class="btn-success-wa" onclick="sendConfirmWA()">
+          <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.9 2.1C6.47 2.1 2.1 6.49 2.1 11.9c0 1.73.46 3.37 1.28 4.8L2 22l5.43-1.36c1.38.75 2.96 1.18 4.64 1.18h.01c5.43 0 9.82-4.4 9.82-9.82C21.9 6.49 17.51 2.1 11.9 2.1z"/></svg>
+          Also Notify Vignesh on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-strip">
+  <div>
+    <h3>Have a question? Just ask!</h3>
+    <p>Reach Vignesh directly on WhatsApp — quick replies guaranteed.</p>
+  </div>
+  <div class="c-actions">
+    <a href="https://wa.me/918667825392?text=Hello%20Vignesh%2C%20I%20have%20a%20query%20about%20Testla%20Tuition%20Center." target="_blank" class="c-btn c-wa">
+      <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.9 2.1C6.47 2.1 2.1 6.49 2.1 11.9c0 1.73.46 3.37 1.28 4.8L2 22l5.43-1.36c1.38.75 2.96 1.18 4.64 1.18h.01c5.43 0 9.82-4.4 9.82-9.82C21.9 6.49 17.51 2.1 11.9 2.1z"/></svg>
+      Chat on WhatsApp
+    </a>
+
+    <a href="tel:+918667825392" class="c-btn c-call">📞 +918667825392</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Testla <span>Academy</span></div>
+  <p>© 2025 Tesla Academy . All rights reserved.</p>
+  <p>Built with ❤️ for students across Tamil Nadu</p>
+</footer>
+</div><!-- end #page-main -->
+
+<!-- ══════════════ SUBJECT DETAIL PAGE ══════════════ -->
+<div id="page-subject">
+  <div class="sd-hero" id="sdHero">
+    <div class="sd-bg" id="sdBg"></div>
+    <div class="sd-dots"></div>
+    <div class="sd-glow" id="sdGlow"></div>
+    <div class="sd-content">
+      <button class="back-btn" onclick="showMain()">← Back to Subjects</button>
+      <span class="sd-emoji" id="sdEmoji"></span>
+      <h2 id="sdTitle"></h2>
+      <p id="sdDesc"></p>
+      <div class="sd-meta" id="sdMeta"></div>
+    </div>
+  </div>
+  <div class="sd-body">
+    <div class="sd-top-bar">
+      <h3>Select Your Class</h3>
+      <div class="filter-tabs" id="filterTabs"></div>
+    </div>
+    <div class="classes-grid" id="classesGrid"></div>
+  </div>
+</div>
+
+<!-- TOPIC MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-head" id="modalHead">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="modal-icon" id="mIcon"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mSub"></p>
+    </div>
+    <div class="modal-body">
+      <p class="topics-label">Syllabus Topics &amp; Symbols</p>
+      <div class="topics-list" id="topicsList"></div>
+      <button class="modal-book" onclick="modalBook()">📚 Book This Class</button>
+      <button class="modal-wa" onclick="modalWa()">
+        <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.9 2.1C6.47 2.1 2.1 6.49 2.1 11.9c0 1.73.46 3.37 1.28 4.8L2 22l5.43-1.36c1.38.75 2.96 1.18 4.64 1.18h.01c5.43 0 9.82-4.4 9.82-9.82C21.9 6.49 17.51 2.1 11.9 2.1z"/></svg>
+        Enquire on WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TUTOR = '918667825392';
+let bookingData = {};
+let activeClass = null;
+let activeSubj = null;
+
+/* ══ PAGE SWITCHING ══ */
+function showMain(){
+  document.getElementById('page-main').style.display='block';
+  document.getElementById('page-subject').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showSubject(key){
+  document.getElementById('page-main').style.display='none';
+  const pg = document.getElementById('page-subject');
+  pg.style.display='flex';
+  loadSubjectPage(key);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ══ SUBJECT DATA ══ */
+const SUBJS = {
+  mathematics:{
+    name:'Mathematics',emoji:'➗',desc:'From basic arithmetic to advanced calculus — building problem-solving skills with clarity and confidence.',
+    color:'#2563eb',glow:'#3b82f6',grades:['Primary (1–5)','Middle (6–8)','Secondary (9–10)','Higher Sec (11–12)'],
+    classes:[
+      {grade:'Class 1–2',label:'Primary (1–5)',color:'#dbeafe',tc:'#1e40af',icon:'🔢',topics:[{n:'Counting & Numbers',s:'1,2,3…'},{n:'Addition & Subtraction',s:'+ −'},{n:'Shapes & Patterns',s:'△ ○ □'},{n:'Measurement',s:'cm, m'},{n:'Simple Word Problems',s:'?'}]},
+      {grade:'Class 3–4',label:'Primary (1–5)',color:'#dbeafe',tc:'#1e40af',icon:'📐',topics:[{n:'Multiplication Tables',s:'×'},{n:'Division',s:'÷'},{n:'Fractions Basics',s:'½ ¼'},{n:'Time & Calendar',s:'⏰'},{n:'Data Handling',s:'📊'}]},
+      {grade:'Class 5',label:'Primary (1–5)',color:'#dbeafe',tc:'#1e40af',icon:'🔣',topics:[{n:'Decimals',s:'0.5'},{n:'Percentage Basics',s:'%'},{n:'Area & Perimeter',s:'A=l×b'},{n:'Graphs',s:'📈'},{n:'Ratio & Proportion',s:'a:b'}]},
+      {grade:'Class 6',label:'Middle (6–8)',color:'#dcfce7',tc:'#166534',icon:'📏',topics:[{n:'Integers',s:'−∞ to +∞'},{n:'Fractions & Decimals',s:'p/q'},{n:'Algebra Intro',s:'x, y'},{n:'Lines & Angles',s:'∠'},{n:'Practical Geometry',s:'△'}]},
+      {grade:'Class 7',label:'Middle (6–8)',color:'#dcfce7',tc:'#166534',icon:'🔭',topics:[{n:'Linear Equations',s:'ax+b=0'},{n:'Triangles',s:'△'},{n:'Exponents & Powers',s:'aⁿ'},{n:'Symmetry',s:'⟷'},{n:'Visualising 3D Shapes',s:'🧊'}]},
+      {grade:'Class 8',label:'Middle (6–8)',color:'#dcfce7',tc:'#166534',icon:'🧮',topics:[{n:'Algebraic Expressions',s:'a²+2ab+b²'},{n:'Quadrilaterals',s:'□'},{n:'Mensuration',s:'πr²'},{n:'Graphs of Equations',s:'y=mx+c'},{n:'Factorisation',s:'(a+b)(a−b)'}]},
+      {grade:'Class 9',label:'Secondary (9–10)',color:'#fef9c3',tc:'#854d0e',icon:'📊',topics:[{n:'Number Systems',s:'ℝ ℚ ℤ'},{n:'Polynomials',s:'p(x)'},{n:'Coordinate Geometry',s:'(x,y)'},{n:'Lines & Triangles',s:'∥ △'},{n:'Statistics & Probability',s:'P(E)'}]},
+      {grade:'Class 10',label:'Secondary (9–10)',color:'#fef9c3',tc:'#854d0e',icon:'🏆',topics:[{n:'Real Numbers',s:'ℝ'},{n:'Quadratic Equations',s:'ax²+bx+c=0'},{n:'Arithmetic Progressions',s:'a, a+d…'},{n:'Circles & Constructions',s:'○'},{n:'Trigonometry',s:'sin θ cos θ tan θ'}]},
+      {grade:'Class 11',label:'Higher Sec (11–12)',color:'#fce7f3',tc:'#9d174d',icon:'∑',topics:[{n:'Sets & Functions',s:'∩ ∪ f(x)'},{n:'Trigonometric Functions',s:'sin cos tan'},{n:'Permutations & Combinations',s:'nPr nCr'},{n:'Binomial Theorem',s:'(a+b)ⁿ'},{n:'Limits & Derivatives',s:'lim dy/dx'}]},
+      {grade:'Class 12',label:'Higher Sec (11–12)',color:'#fce7f3',tc:'#9d174d',icon:'∫',topics:[{n:'Relations & Functions',s:'f∘g'},{n:'Matrices & Determinants',s:'|A|'},{n:'Differentiation',s:'d/dx'},{n:'Integration',s:'∫'},{n:'Probability',s:'P(A|B)'}]},
+    ]
+  },
+  science:{
+    name:'Science',emoji:'🔬',desc:'Physics, Chemistry and Biology — hands-on concept clarity with real-world examples and exam preparation.',
+    color:'#059669',glow:'#10b981',grades:['Middle (6–8)','Physics','Chemistry','Biology'],
+    classes:[
+      {grade:'Class 6–8 Science',label:'Middle (6–8)',color:'#d1fae5',tc:'#065f46',icon:'🌿',topics:[{n:'Living & Non-Living',s:'🌱 🪨'},{n:'Food & Nutrition',s:'🍎'},{n:'Force & Motion',s:'F=ma'},{n:'Light & Shadow',s:'💡'},{n:'Water & Air',s:'H₂O O₂'}]},
+      {grade:'Physics — Class 9',label:'Physics',color:'#e0e7ff',tc:'#3730a3',icon:'⚡',topics:[{n:'Motion',s:'v=u+at'},{n:'Laws of Motion',s:'F=ma'},{n:'Gravitation',s:'g=9.8'},{n:'Work & Energy',s:'W=Fd'},{n:'Sound',s:'v=fλ'}]},
+      {grade:'Physics — Class 10',label:'Physics',color:'#e0e7ff',tc:'#3730a3',icon:'🔋',topics:[{n:'Light — Reflection & Refraction',s:'n=c/v'},{n:'Human Eye',s:'👁️'},{n:'Electricity',s:'V=IR'},{n:'Magnetic Effects',s:'🧲'},{n:'Sources of Energy',s:'☀️'}]},
+      {grade:'Physics — Class 11',label:'Physics',color:'#e0e7ff',tc:'#3730a3',icon:'🚀',topics:[{n:'Kinematics',s:'s=ut+½at²'},{n:'Laws of Motion',s:'p=mv'},{n:'Thermodynamics',s:'ΔU=Q−W'},{n:'Waves',s:'y=A sin(ωt)'},{n:'Optics',s:'1/f=1/v−1/u'}]},
+      {grade:'Chemistry — Class 9',label:'Chemistry',color:'#fef3c7',tc:'#92400e',icon:'🧪',topics:[{n:'Matter & Atoms',s:'⚛️'},{n:'Structure of Atom',s:'e⁻ p⁺ n⁰'},{n:'Chemical Reactions',s:'A+B→C'},{n:'Acids, Bases & Salts',s:'pH'},{n:'Periodic Table',s:'Fe Cu Au'}]},
+      {grade:'Chemistry — Class 12',label:'Chemistry',color:'#fef3c7',tc:'#92400e',icon:'⚗️',topics:[{n:'Solutions',s:'M=n/V'},{n:'Electrochemistry',s:'E°cell'},{n:'Chemical Kinetics',s:'rate=k[A]ⁿ'},{n:'Organic Chemistry',s:'C−H bonds'},{n:'Polymers',s:'−[CH₂−CH₂]−'}]},
+      {grade:'Biology — Class 9',label:'Biology',color:'#d1fae5',tc:'#065f46',icon:'🦠',topics:[{n:'Cell Structure',s:'🔬'},{n:'Tissues',s:'🧬'},{n:'Diversity of Organisms',s:'🌲 🐟'},{n:'Why do we Fall Ill',s:'🦠'},{n:'Natural Resources',s:'♻️'}]},
+      {grade:'Biology — Class 12',label:'Biology',color:'#d1fae5',tc:'#065f46',icon:'🧬',topics:[{n:'Reproduction',s:'♂ ♀'},{n:'Genetics & Evolution',s:'DNA RNA'},{n:'Biotechnology',s:'🔬'},{n:'Ecology',s:'🌍'},{n:'Microbes & Disease',s:'🦠'}]},
+    ]
+  },
+  english:{
+    name:'English',emoji:'📖',desc:'Grammar, comprehension, creative writing and communication skills — mastering the language from Class 1 to 12.',
+    color:'#7c3aed',glow:'#8b5cf6',grades:['Primary','Middle','Secondary','Advanced'],
+    classes:[
+      {grade:'Class 1–2',label:'Primary',color:'#ede9fe',tc:'#4c1d95',icon:'🔤',topics:[{n:'Alphabet & Phonics',s:'ABC'},{n:'Simple Sentences',s:'The cat sat.'},{n:'Nouns & Pronouns',s:'I, He, She'},{n:'Rhymes & Poems',s:'🎵'},{n:'Picture Reading',s:'🖼️'}]},
+      {grade:'Class 3–5',label:'Primary',color:'#ede9fe',tc:'#4c1d95',icon:'✏️',topics:[{n:'Parts of Speech',s:'Noun Verb Adj'},{n:'Tenses',s:'Past Present Future'},{n:'Reading Comprehension',s:'📄'},{n:'Story Writing',s:'📝'},{n:'Punctuation',s:'. , ! ?'}]},
+      {grade:'Class 6–8',label:'Middle',color:'#fce7f3',tc:'#831843',icon:'📚',topics:[{n:'Grammar — Advanced',s:'S+V+O'},{n:'Letter Writing',s:'Dear Sir,'},{n:'Essay Writing',s:'Para 1,2,3'},{n:'Unseen Passages',s:'📖'},{n:'Vocabulary Building',s:'syn. ant.'}]},
+      {grade:'Class 9–10',label:'Secondary',color:'#fce7f3',tc:'#831843',icon:'🖊️',topics:[{n:'Literature Analysis',s:'📜'},{n:'Board Exam Essays',s:'✍️'},{n:'Formal & Informal Letters',s:'✉️'},{n:'Grammar — Clauses',s:'Sub Rel'},{n:'Debate & Speech',s:'🎤'}]},
+      {grade:'Class 11–12',label:'Advanced',color:'#f5f3ff',tc:'#4c1d95',icon:'🏅',topics:[{n:'Advanced Comprehension',s:'📑'},{n:'Creative Writing',s:'🖋️'},{n:'Report & Notice Writing',s:'📋'},{n:'Poetry Appreciation',s:'🎭'},{n:'Board Pattern Practice',s:'📝'}]},
+    ]
+  },
+  tamil:{
+    name:'Tamil',emoji:'🔤',desc:'Our mother tongue — literature, grammar and writing skills with pride and precision from Class 1 to 12.',
+    color:'#b45309',glow:'#d97706',grades:['Primary','Middle','Secondary','Higher Sec'],
+    classes:[
+      {grade:'Class 1–3',label:'Primary',color:'#fef3c7',tc:'#78350f',icon:'அ',topics:[{n:'அகர வரிசை (Alphabet)',s:'அ ஆ இ'},{n:'எழுத்து அறிமுகம்',s:'க ங ச'},{n:'சொற்கள் (Words)',s:'பூ மரம்'},{n:'சிறு வாக்கியம்',s:'.'},{n:'எண்கள் (Numbers)',s:'1 2 3'}]},
+      {grade:'Class 4–5',label:'Primary',color:'#fef3c7',tc:'#78350f',icon:'📜',topics:[{n:'இலக்கணம் Basics',s:'பெயர்ச்சொல்'},{n:'கவிதை (Poetry)',s:'🎵'},{n:'கதை வாசிப்பு',s:'📖'},{n:'கட்டுரை Intro',s:'✏️'},{n:'திருக்குறள்',s:'குறள்'}]},
+      {grade:'Class 6–8',label:'Middle',color:'#fed7aa',tc:'#7c2d12',icon:'🏺',topics:[{n:'இலக்கணம் — விரிவு',s:'வினைச்சொல்'},{n:'செய்யுள் (Prose & Poetry)',s:'📜'},{n:'கட்டுரை எழுதுதல்',s:'✍️'},{n:'இலக்கியம்',s:'📚'},{n:'சங்க இலக்கியம்',s:'🌿'}]},
+      {grade:'Class 9–10',label:'Secondary',color:'#fed7aa',tc:'#7c2d12',icon:'🎓',topics:[{n:'Board Exam Grammar',s:'பாடம்'},{n:'உரைநடை (Prose)',s:'📄'},{n:'கவிதை பகுப்பாய்வு',s:'🎭'},{n:'கட்டுரை — Board',s:'📝'},{n:'திருக்குறள் மனன்',s:'குறள்'}]},
+      {grade:'Class 11–12',label:'Higher Sec',color:'#fde68a',tc:'#78350f',icon:'🏆',topics:[{n:'Advanced Grammar',s:'தொல்காப்பியம்'},{n:'சிறுகதை இலக்கியம்',s:'📖'},{n:'நாவல் பகுப்பு',s:'📕'},{n:'Board Essay Mastery',s:'✍️'},{n:'Classical Literature',s:'🏺'}]},
+    ]
+  },
+  social:{
+    name:'Social Science',emoji:'🗺️',desc:'History, Geography, Civics and Economics — connecting the past with the present to build informed, curious learners.',
+    color:'#0891b2',glow:'#06b6d4',grades:['Middle','Secondary'],
+    classes:[
+      {grade:'Class 6 — History',label:'Middle',color:'#cffafe',tc:'#164e63',icon:'🏛️',topics:[{n:'What is History?',s:'⏳'},{n:'Early Man',s:'🦴'},{n:'Indus Valley Civilisation',s:'🏺'},{n:'Vedic Period',s:'🕉️'},{n:'Jainism & Buddhism',s:'☸️'}]},
+      {grade:'Class 7 — History',label:'Middle',color:'#cffafe',tc:'#164e63',icon:'⚔️',topics:[{n:'Medieval India',s:'🏯'},{n:'Mughal Empire',s:'👑'},{n:'Bhakti & Sufi',s:'🎵'},{n:'Architecture',s:'🕌'},{n:'Tribal Societies',s:'🌿'}]},
+      {grade:'Class 8 — History',label:'Middle',color:'#cffafe',tc:'#164e63',icon:'🇮🇳',topics:[{n:'British East India Co.',s:'⚓'},{n:'Revolt of 1857',s:'⚔️'},{n:'Nationalism',s:'🏴'},{n:'Women & Reform',s:'✊'},{n:'Industries & Trade',s:'🏭'}]},
+      {grade:'Class 9 — SST',label:'Secondary',color:'#e0f2fe',tc:'#0c4a6e',icon:'🌍',topics:[{n:'French Revolution',s:'🗽'},{n:'Russian Revolution',s:'☭'},{n:'Nazism & Hitler',s:'📜'},{n:'Physical Geography',s:'🌋'},{n:'India — Rivers & Climate',s:'🌊'}]},
+      {grade:'Class 10 — History',label:'Secondary',color:'#e0f2fe',tc:'#0c4a6e',icon:'🏆',topics:[{n:'Nationalism in Europe',s:'🗺️'},{n:'Nationalist Movement in India',s:'🇮🇳'},{n:'Age of Industrialisation',s:'⚙️'},{n:'Work, Life & Leisure',s:'🏙️'},{n:'Print Culture & Novels',s:'📰'}]},
+      {grade:'Class 10 — Civics',label:'Secondary',color:'#f0fdf4',tc:'#14532d',icon:'⚖️',topics:[{n:'Power Sharing',s:'🤝'},{n:'Federalism',s:'🏛️'},{n:'Democracy & Diversity',s:'🌈'},{n:'Political Parties',s:'🗳️'},{n:'Outcomes of Democracy',s:'✅'}]},
+      {grade:'Class 10 — Economics',label:'Secondary',color:'#fafafa',tc:'#1f2937',icon:'💹',topics:[{n:'Development',s:'📈'},{n:'Sectors of Economy',s:'🏗️'},{n:'Money & Credit',s:'💰'},{n:'Globalisation',s:'🌐'},{n:'Consumer Rights',s:'🛒'}]},
+    ]
+  },
+  computer:{
+    name:'Computer Science',emoji:'💻',desc:'Python programming, MS Office, digital literacy and board exam computer science — coding made easy for every student.',
+    color:'#dc2626',glow:'#ef4444',grades:['Basics','Intermediate','Advanced','Board'],
+    classes:[
+      {grade:'Class 1–5 Basics',label:'Basics',color:'#fee2e2',tc:'#7f1d1d',icon:'🖥️',topics:[{n:'Parts of Computer',s:'🖥️ ⌨️'},{n:'Mouse & Keyboard',s:'🖱️'},{n:'MS Paint',s:'🎨'},{n:'Simple Typing',s:'Type!'},{n:'Internet Intro',s:'🌐'}]},
+      {grade:'Class 6–8 Digital',label:'Intermediate',color:'#fecaca',tc:'#991b1b',icon:'📱',topics:[{n:'MS Word',s:'W'},{n:'MS Excel Basics',s:'📊'},{n:'MS PowerPoint',s:'▶️'},{n:'Internet & Email',s:'@'},{n:'Scratch Programming',s:'🐱'}]},
+      {grade:'Class 9–10 CS',label:'Board',color:'#fca5a5',tc:'#7f1d1d',icon:'⌨️',topics:[{n:'HTML & Web Basics',s:'<html>'},{n:'Python Intro',s:'🐍'},{n:'Variables & Data Types',s:'int str'},{n:'If-Else & Loops',s:'for if'},{n:'Database Intro',s:'SQL'}]},
+      {grade:'Class 11 CS',label:'Advanced',color:'#fef2f2',tc:'#7f1d1d',icon:'🐍',topics:[{n:'Python — Functions',s:'def f():'},{n:'Lists & Tuples',s:'[a,b]'},{n:'File Handling',s:'open()'},{n:'OOP Basics',s:'class'},{n:'MySQL',s:'SELECT *'}]},
+      {grade:'Class 12 CS',label:'Advanced',color:'#fef2f2',tc:'#7f1d1d',icon:'🏗️',topics:[{n:'Python — Advanced',s:'def __init__'},{n:'Data Structures',s:'Stack Queue'},{n:'Networking',s:'IP TCP/IP'},{n:'Database — MySQL',s:'JOIN WHERE'},{n:'Society, Law & Ethics',s:'⚖️'}]},
+    ]
+  }
+};
+
+const CARDS = [
+  {key:'mathematics',emoji:'➗',name:'Mathematics',desc:'Arithmetic, Algebra, Geometry, Calculus & Statistics.',color:'#2563eb',glow:'#3b82f6',badge:'Class 1–12',count:10,bg:'rgba(37,99,235,.15)',bc:'#93c5fd'},
+  {key:'science',emoji:'🔬',name:'Science',desc:'Physics, Chemistry & Biology — concepts & board prep.',color:'#059669',glow:'#10b981',badge:'Class 6–12',count:8,bg:'rgba(5,150,105,.15)',bc:'#6ee7b7'},
+  {key:'english',emoji:'📖',name:'English',desc:'Grammar, comprehension & essay writing mastery.',color:'#7c3aed',glow:'#8b5cf6',badge:'Class 1–12',count:5,bg:'rgba(124,58,237,.15)',bc:'#c4b5fd'},
+  {key:'tamil',emoji:'🔤',name:'Tamil',desc:'Literature, grammar & writing in our mother tongue.',color:'#b45309',glow:'#d97706',badge:'Class 1–12',count:5,bg:'rgba(180,83,9,.15)',bc:'#fcd34d'},
+  {key:'social',emoji:'🗺️',name:'Social Science',desc:'History, Geography, Civics & Economics.',color:'#0891b2',glow:'#06b6d4',badge:'Class 6–10',count:7,bg:'rgba(8,145,178,.15)',bc:'#67e8f9'},
+  {key:'computer',emoji:'💻',name:'Computer Science',desc:'Python, MS Office, HTML & digital literacy.',color:'#dc2626',glow:'#ef4444',badge:'Class 1–12',count:5,bg:'rgba(220,38,38,.15)',bc:'#fca5a5'},
+];
+
+/* ══ BUILD SUBJECT CARDS ══ */
+(function buildCards(){
+  const g = document.getElementById('subjectsGrid');
+  CARDS.forEach((s,i)=>{
+    const c = document.createElement('div');
+    c.className='subject-card';
+    c.style.animationDelay=(i*.1)+'s';
+    c.innerHTML=`
+      <div class="sc-glow" style="background:${s.glow}"></div>
+      <div class="sc-count">${s.count} classes</div>
+      <div class="sc-top">
+        <span class="sc-emoji">${s.emoji}</span>
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-desc">${s.desc}</div>
+      </div>
+      <div class="sc-bottom">
+        <span class="sc-badge" style="background:${s.bg};color:${s.bc}">${s.badge}</span>
+        <span class="sc-arrow">→</span>
+      </div>
+      <div class="sc-bar" style="background:${s.color}"></div>`;
+    c.onclick=()=>showSubject(s.key);
+    g.appendChild(c);
+  });
+})();
+
+/* ══ SUBJECT DETAIL PAGE ══ */
+let currentKey = '';
+function loadSubjectPage(key){
+  currentKey = key;
+  const s = SUBJS[key];
+  document.getElementById('sdBg').style.background=`linear-gradient(135deg,${s.color}ee,${s.color}77)`;
+  document.getElementById('sdGlow').style.background=s.glow;
+  document.getElementById('sdEmoji').textContent=s.emoji;
+  document.getElementById('sdTitle').textContent=s.name;
+  document.getElementById('sdDesc').textContent=s.desc;
+  document.getElementById('sdMeta').innerHTML=`
+    <span class="meta-pill">📚 ${s.classes.length} Classes</span>
+    <span class="meta-pill">🎓 All Grades</span>
+    <span class="meta-pill">✅ Board Exam Ready</span>`;
+  buildFilterTabs(key);
+  renderClasses(s.classes, key);
+}
+
+function buildFilterTabs(key){
+  const s=SUBJS[key];
+  const container=document.getElementById('filterTabs');
+  container.innerHTML='';
+  ['All',...s.grades].forEach((g,i)=>{
+    const b=document.createElement('button');
+    b.className='ftab'+(i===0?' active':'');
+    b.textContent=g;
+    b.onclick=()=>{
+      container.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const filtered=g==='All'?s.classes:s.classes.filter(c=>c.label===g);
+      renderClasses(filtered,key);
+    };
+    container.appendChild(b);
+  });
+}
+
+function renderClasses(classes,key){
+  const s=SUBJS[key];
+  const g=document.getElementById('classesGrid');
+  g.innerHTML='';
+  classes.forEach((c,i)=>{
+    const card=document.createElement('div');
+    card.className='class-card';
+    card.style.animationDelay=(i*.07)+'s';
+    card.innerHTML=`
+      <div class="cc-top">
+        <span class="cc-badge" style="background:${c.color};color:${c.tc}">${c.label}</span>
+        <span class="cc-icon">${c.icon}</span>
+        <div class="cc-name">${c.grade}</div>
+        <div class="cc-preview">${c.topics.slice(0,3).map(t=>t.n).join(' · ')}</div>
+      </div>
+      <div class="cc-foot">
+        <div class="cc-count"><strong>${c.topics.length}</strong> topics</div>
+        <div class="cc-cta">View Syllabus →</div>
+      </div>
+      <div class="cc-stripe" style="background:${s.color}"></div>`;
+    card.onclick=()=>openModal(c,s);
+    g.appendChild(card);
+  });
+}
+
+/* ══ MODAL ══ */
+function openModal(cls,subj){
+  activeClass=cls; activeSubj=subj;
+  document.getElementById('modalHead').style.background=`linear-gradient(135deg,${subj.color}ee,${subj.color}99)`;
+  document.getElementById('mIcon').textContent=cls.icon;
+  document.getElementById('mTitle').textContent=cls.grade;
+  document.getElementById('mSub').textContent=subj.name+' — '+cls.topics.length+' topics';
+  document.getElementById('topicsList').innerHTML=cls.topics.map((t,i)=>`
+    <div class="topic-row">
+      <div class="topic-num" style="background:${cls.color};color:${cls.tc}">${i+1}</div>
+      <div class="topic-name">${t.n}</div>
+      <div class="topic-sym">${t.s}</div>
+    </div>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function modalBook(){
+  if(!activeClass)return;
+  const msg=`🎓 *Session Booking — Testla Tuition Center*\n\n📖 *Subject:* ${activeSubj.name}\n📚 *Class:* ${activeClass.grade}\n\nHi Vignesh, I would like to book a session for ${activeClass.grade} — ${activeSubj.name}. Please confirm the class timing.`;
+  window.open(`https://wa.me/${TUTOR}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function modalWa(){
+  if(!activeClass)return;
+  const msg=`Hello Vignesh! I have an enquiry about *${activeSubj.name} — ${activeClass.grade}* at Testla Tuition Center.`;
+  window.open(`https://wa.me/${TUTOR}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* ══ BOOKING FORM ══ */
+function validate(){
+  const v=(id)=>document.getElementById(id).value.trim();
+  if(!v('sName')){alert('Please enter student name.');return false;}
+  if(!document.getElementById('sGrade').value){alert('Please select a grade.');return false;}
+  if(!document.getElementById('sSubject').value){alert('Please select a subject.');return false;}
+  if(!document.getElementById('sType').value){alert('Please select session type.');return false;}
+  if(!v('sPhone')||v('sPhone').length<10){alert('Please enter a valid WhatsApp number.');return false;}
+  if(!v('sDate')){alert('Please select a preferred date.');return false;}
+  if(!document.getElementById('sTime').value){alert('Please select a time slot.');return false;}
+  bookingData={name:v('sName'),grade:document.getElementById('sGrade').value,subject:document.getElementById('sSubject').value,type:document.getElementById('sType').value,phone:v('sPhone'),date:v('sDate'),time:document.getElementById('sTime').value,query:v('sQuery')};
+  return true;
+}
+function buildMsg(){
+  const d=bookingData;
+  return `🎓 *New Session Booking — Testla Tuition Center*\n\n👤 *Student:* ${d.name}\n📚 *Grade:* ${d.grade}\n📖 *Subject:* ${d.subject}\n🖥️ *Session Type:* ${d.type}\n📅 *Preferred Date:* ${d.date}\n⏰ *Preferred Time:* ${d.time}\n📱 *Parent WhatsApp:* +91 ${d.phone}${d.query?'\n\n💬 *Query:* '+d.query:''}\n\n_Please confirm and send class timing details to the parent's WhatsApp._`;
+}
+function submitBooking(){
+  if(!validate())return;
+  document.getElementById('bookingForm').style.display='none';
+  document.getElementById('successBox').classList.add('show');
+}
+function sendWhatsApp(){
+  if(!validate())return;
+  window.open(`https://wa.me/${TUTOR}?text=${encodeURIComponent(buildMsg())}`,'_blank');
+  document.getElementById('bookingForm').style.display='none';
+  document.getElementById('successBox').classList.add('show');
+}
+function sendConfirmWA(){
+  window.open(`https://wa.me/${TUTOR}?text=${encodeURIComponent(buildMsg())}`,'_blank');
+}
+
+document.getElementById('sDate').setAttribute('min',new Date().toISOString().split('T')[0]);
+</script>
+</body>
+</html>
